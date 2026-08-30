@@ -1,94 +1,219 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0b1020" />
-    <title>Ledgerly — Personal Finance</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css" />
-    <style>
-      .reset-button { border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; color: var(--muted); background: transparent; font: 800 12px Manrope; cursor: pointer; }
-      .reset-button:hover { border-color: var(--red); color: var(--red); }
-      .chart-controls { display: flex; gap: 8px; }
-      .summary-card strong { white-space: pre-line; font-size: 20px; line-height: 1.35; }
-      body.dark .brand { color: #f3f8f2; }
-      body.dark .brand-mark { background: #d0ff70; color: #18371c; box-shadow: 0 0 0 3px #d0ff7022; }
-      @media (max-width: 500px) { .reset-button { padding: 8px 9px; font-size: 10px; } .topbar-actions { gap: 6px; } }
-    </style>
-  </head>
-  <body>
-    <main class="shell">
-      <header class="topbar">
-        <a class="brand" href="#top" aria-label="Ledgerly home"><span class="brand-mark">L</span><span>ledgerly</span></a>
-        <div class="topbar-actions">
-          <button class="icon-button language-button" id="languageToggle" aria-label="Switch language">AZ</button>
-          <button class="icon-button" id="themeToggle" aria-label="Toggle dark theme"><span class="theme-icon">☼</span></button>
-          <button class="export-button" id="importJson">Import data <span>↙</span></button>
-          <button class="export-button" id="exportJson">Export data <span>↗</span></button>
-          <button class="reset-button" id="resetData">Reset</button>
-        </div>
-      </header>
 
-      <section class="hero" id="top">
+<head>
+  <meta name="google-site-verification" content="CRm6Fo5tFDSr9nAn54M6N-2AulLsEaD28o5wSk37kDA" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>Ledgerly — Personal Finance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    .reset-button {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 9px 13px;
+      color: var(--muted);
+      background: transparent;
+      font: 800 12px Manrope;
+      cursor: pointer;
+    }
+
+    .reset-button:hover {
+      border-color: var(--red);
+      color: var(--red);
+    }
+
+    .chart-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .summary-card strong {
+      white-space: pre-line;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+
+    body.dark .brand {
+      color: #f3f8f2;
+    }
+
+    body.dark .brand-mark {
+      background: #d0ff70;
+      color: #18371c;
+      box-shadow: 0 0 0 3px #d0ff7022;
+    }
+
+    @media (max-width: 500px) {
+      .reset-button {
+        padding: 8px 9px;
+        font-size: 10px;
+      }
+
+      .topbar-actions {
+        gap: 6px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Ledgerly home"><span class="brand-mark">L</span><span>ledgerly</span></a>
+      <div class="topbar-actions">
+        <button class="icon-button language-button" id="languageToggle" aria-label="Switch language">AZ</button>
+        <button class="icon-button" id="themeToggle" aria-label="Toggle dark theme"><span
+            class="theme-icon">☼</span></button>
+        <button class="export-button" id="importJson">Import data <span>↙</span></button>
+        <button class="export-button" id="exportJson">Export data <span>↗</span></button>
+        <button class="reset-button" id="resetData">Reset</button>
+      </div>
+    </header>
+
+    <section class="hero" id="top">
+      <div>
+        <p class="eyebrow" id="todayLabel">YOUR FINANCES · THIS MONTH</p>
+        <h1 id="heroTitle">Good morning.</h1>
+        <p class="hero-copy" id="heroCopy">Here’s your financial overview for <span id="monthName"></span>.</p>
+      </div>
+      <button class="primary-button" id="openTransaction"><span>+</span> Add transaction</button>
+    </section>
+
+    <section class="summary-grid" aria-label="Financial summary">
+      <article class="summary-card balance">
         <div>
-          <p class="eyebrow" id="todayLabel">YOUR FINANCES · THIS MONTH</p>
-          <h1 id="heroTitle">Good morning.</h1>
-          <p class="hero-copy" id="heroCopy">Here’s your financial overview for <span id="monthName"></span>.</p>
-        </div>
-        <button class="primary-button" id="openTransaction"><span>+</span> Add transaction</button>
-      </section>
+          <p>NET BALANCE</p><strong id="netBalance">$0.00</strong><small id="balanceChange">Add transactions to get
+            started</small>
+        </div><span class="summary-icon">◎</span>
+      </article>
+      <article class="summary-card">
+        <div>
+          <p>INCOME</p><strong id="totalIncome">$0.00</strong><small class="positive" id="incomeMeta">This month</small>
+        </div><span class="summary-icon income-icon">↗</span>
+      </article>
+      <article class="summary-card">
+        <div>
+          <p>EXPENSES</p><strong id="totalExpense">$0.00</strong><small id="expenseMeta">This month</small>
+        </div><span class="summary-icon expense-icon">↘</span>
+      </article>
+    </section>
 
-      <section class="summary-grid" aria-label="Financial summary">
-        <article class="summary-card balance"><div><p>NET BALANCE</p><strong id="netBalance">$0.00</strong><small id="balanceChange">Add transactions to get started</small></div><span class="summary-icon">◎</span></article>
-        <article class="summary-card"><div><p>INCOME</p><strong id="totalIncome">$0.00</strong><small class="positive" id="incomeMeta">This month</small></div><span class="summary-icon income-icon">↗</span></article>
-        <article class="summary-card"><div><p>EXPENSES</p><strong id="totalExpense">$0.00</strong><small id="expenseMeta">This month</small></div><span class="summary-icon expense-icon">↘</span></article>
-      </section>
-
-      <section class="insight-grid">
-        <article class="panel chart-panel">
-          <div class="panel-head"><div><p class="eyebrow">CASH FLOW</p><h2>Income & spending</h2></div><div class="chart-controls"><select id="chartCurrency" aria-label="Chart currency"></select><select id="trendRange" aria-label="Trend range"><option value="6">Last 6 months</option><option value="3">Last 3 months</option></select></div></div>
-          <div class="legend"><span><i class="legend-income"></i>Income</span><span><i class="legend-expense"></i>Expenses</span></div>
-          <div class="bar-chart" id="barChart" aria-label="Monthly income and spending chart"></div>
-        </article>
-        <article class="panel category-panel">
-          <div class="panel-head"><div><p class="eyebrow">SPENDING</p><h2>By category</h2></div><button class="text-button" id="showAllCategories">View details</button></div>
-          <div class="donut-wrap"><div class="donut" id="donut"><div><strong id="donutTotal">$0</strong><span>spent</span></div></div><div class="category-legend" id="categoryLegend"></div></div>
-        </article>
-      </section>
-
-      <section class="content-grid">
-        <article class="panel transactions-panel">
-          <div class="panel-head transactions-heading"><div><p class="eyebrow">ACTIVITY</p><h2>Recent transactions</h2></div><button class="text-button" id="openAllTransactions">View all</button></div>
-          <div class="filter-row" id="filters">
-            <select id="filterType"><option value="">All types</option><option value="income">Income</option><option value="expense">Expenses</option></select>
-            <select id="filterCategory"><option value="">All categories</option></select>
-            <input id="filterStartDate" type="date" aria-label="Start date" />
-            <input id="filterEndDate" type="date" aria-label="End date" />
-            <input id="filterSearch" type="search" placeholder="Search notes" aria-label="Search transactions" />
+    <section class="insight-grid">
+      <article class="panel chart-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">CASH FLOW</p>
+            <h2>Income & spending</h2>
           </div>
-          <div class="transaction-list" id="transactionList"></div>
-        </article>
-        <aside class="panel budget-panel">
-          <div class="panel-head"><div><p class="eyebrow">PLANNING</p><h2>Monthly budgets</h2></div><button class="text-button" id="manageBudgets">Manage</button></div>
-          <div id="budgetList" class="budget-list"></div>
-          <div class="overall-budget"><div><span>Overall monthly budget</span><strong id="overallBudgetText">No budgets set</strong></div><div class="progress"><i id="overallBudgetBar"></i></div></div>
-        </aside>
-      </section>
-    </main>
+          <div class="chart-controls"><select id="chartCurrency" aria-label="Chart currency"></select><select
+              id="trendRange" aria-label="Trend range">
+              <option value="6">Last 6 months</option>
+              <option value="3">Last 3 months</option>
+            </select></div>
+        </div>
+        <div class="legend"><span><i class="legend-income"></i>Income</span><span><i
+              class="legend-expense"></i>Expenses</span></div>
+        <div class="bar-chart" id="barChart" aria-label="Monthly income and spending chart"></div>
+      </article>
+      <article class="panel category-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">SPENDING</p>
+            <h2>By category</h2>
+          </div><button class="text-button" id="showAllCategories">View details</button>
+        </div>
+        <div class="donut-wrap">
+          <div class="donut" id="donut">
+            <div><strong id="donutTotal">$0</strong><span>spent</span></div>
+          </div>
+          <div class="category-legend" id="categoryLegend"></div>
+        </div>
+      </article>
+    </section>
 
-    <dialog id="transactionDialog" class="modal"><form method="dialog" id="transactionForm"><div class="modal-head"><div><p class="eyebrow" id="formKicker">NEW ENTRY</p><h2 id="formTitle">Add transaction</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="transactionId" />
-      <div class="type-toggle"><button type="button" class="active" data-type="expense">Expense</button><button type="button" data-type="income">Income</button></div>
-      <div class="form-pair"><label>Amount <div class="money-input"><span id="currencySymbol">$</span><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div></label><label>Currency <select id="currency" required></select></label></div>
-      <label>Category <div class="category-input"><select id="transactionCategory" required></select><input id="customCategory" placeholder="New category name" /></div></label>
-      <div class="form-pair"><label>Date <input id="date" type="date" required /></label><label>Note <input id="note" maxlength="100" placeholder="Optional" /></label></div>
-      <p class="form-error" id="formError" role="alert"></p><button class="primary-button submit" type="submit">Save transaction</button></form></dialog>
+    <section class="content-grid">
+      <article class="panel transactions-panel">
+        <div class="panel-head transactions-heading">
+          <div>
+            <p class="eyebrow">ACTIVITY</p>
+            <h2>Recent transactions</h2>
+          </div><button class="text-button" id="openAllTransactions">View all</button>
+        </div>
+        <div class="filter-row" id="filters">
+          <select id="filterType">
+            <option value="">All types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expenses</option>
+          </select>
+          <select id="filterCategory">
+            <option value="">All categories</option>
+          </select>
+          <input id="filterStartDate" type="date" aria-label="Start date" />
+          <input id="filterEndDate" type="date" aria-label="End date" />
+          <input id="filterSearch" type="search" placeholder="Search notes" aria-label="Search transactions" />
+        </div>
+        <div class="transaction-list" id="transactionList"></div>
+      </article>
+      <aside class="panel budget-panel">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">PLANNING</p>
+            <h2>Monthly budgets</h2>
+          </div><button class="text-button" id="manageBudgets">Manage</button>
+        </div>
+        <div id="budgetList" class="budget-list"></div>
+        <div class="overall-budget">
+          <div><span>Overall monthly budget</span><strong id="overallBudgetText">No budgets set</strong></div>
+          <div class="progress"><i id="overallBudgetBar"></i></div>
+        </div>
+      </aside>
+    </section>
+  </main>
 
-    <dialog id="budgetDialog" class="modal"><form method="dialog" id="budgetForm"><div class="modal-head"><div><p class="eyebrow">PLANNING</p><h2>Manage budgets</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div><p class="modal-copy">Set monthly limits for categories you want to track.</p><div id="budgetFields"></div><button type="submit" class="primary-button submit">Save budgets</button></form></dialog>
-    <input type="file" id="importFile" accept="application/json,.json" hidden />
-    <div id="toast" role="status" aria-live="polite"></div>
-    <script src="app.js"></script>
-  </body>
+  <dialog id="transactionDialog" class="modal">
+    <form method="dialog" id="transactionForm">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow" id="formKicker">NEW ENTRY</p>
+          <h2 id="formTitle">Add transaction</h2>
+        </div><button class="close" value="cancel" aria-label="Close">×</button>
+      </div><input type="hidden" id="transactionId" />
+      <div class="type-toggle"><button type="button" class="active" data-type="expense">Expense</button><button
+          type="button" data-type="income">Income</button></div>
+      <div class="form-pair"><label>Amount <div class="money-input"><span id="currencySymbol">$</span><input id="amount"
+              type="number" min="0.01" step="0.01" placeholder="0.00" required /></div></label><label>Currency <select
+            id="currency" required></select></label></div>
+      <label>Category <div class="category-input"><select id="transactionCategory" required></select><input
+            id="customCategory" placeholder="New category name" /></div></label>
+      <div class="form-pair"><label>Date <input id="date" type="date" required /></label><label>Note <input id="note"
+            maxlength="100" placeholder="Optional" /></label></div>
+      <p class="form-error" id="formError" role="alert"></p><button class="primary-button submit" type="submit">Save
+        transaction</button>
+    </form>
+  </dialog>
+
+  <dialog id="budgetDialog" class="modal">
+    <form method="dialog" id="budgetForm">
+      <div class="modal-head">
+        <div>
+          <p class="eyebrow">PLANNING</p>
+          <h2>Manage budgets</h2>
+        </div><button class="close" value="cancel" aria-label="Close">×</button>
+      </div>
+      <p class="modal-copy">Set monthly limits for categories you want to track.</p>
+      <div id="budgetFields"></div><button type="submit" class="primary-button submit">Save budgets</button>
+    </form>
+  </dialog>
+  <input type="file" id="importFile" accept="application/json,.json" hidden />
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+
 </html>
