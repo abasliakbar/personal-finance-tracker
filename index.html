@@ -9,6 +9,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <style>
+      .reset-button { border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; color: var(--muted); background: transparent; font: 800 12px Manrope; cursor: pointer; }
+      .reset-button:hover { border-color: var(--red); color: var(--red); }
+      .chart-controls { display: flex; gap: 8px; }
+      .summary-card strong { white-space: pre-line; font-size: 20px; line-height: 1.35; }
+      body.dark .brand { color: #f3f8f2; }
+      body.dark .brand-mark { background: #d0ff70; color: #18371c; box-shadow: 0 0 0 3px #d0ff7022; }
+      @media (max-width: 500px) { .reset-button { padding: 8px 9px; font-size: 10px; } .topbar-actions { gap: 6px; } }
+    </style>
   </head>
   <body>
     <main class="shell">
@@ -19,6 +28,7 @@
           <button class="icon-button" id="themeToggle" aria-label="Toggle dark theme"><span class="theme-icon">☼</span></button>
           <button class="export-button" id="importJson">Import data <span>↙</span></button>
           <button class="export-button" id="exportJson">Export data <span>↗</span></button>
+          <button class="reset-button" id="resetData">Reset</button>
         </div>
       </header>
 
@@ -39,7 +49,7 @@
 
       <section class="insight-grid">
         <article class="panel chart-panel">
-          <div class="panel-head"><div><p class="eyebrow">CASH FLOW</p><h2>Income & spending</h2></div><select id="trendRange" aria-label="Trend range"><option value="6">Last 6 months</option><option value="3">Last 3 months</option></select></div>
+          <div class="panel-head"><div><p class="eyebrow">CASH FLOW</p><h2>Income & spending</h2></div><div class="chart-controls"><select id="chartCurrency" aria-label="Chart currency"></select><select id="trendRange" aria-label="Trend range"><option value="6">Last 6 months</option><option value="3">Last 3 months</option></select></div></div>
           <div class="legend"><span><i class="legend-income"></i>Income</span><span><i class="legend-expense"></i>Expenses</span></div>
           <div class="bar-chart" id="barChart" aria-label="Monthly income and spending chart"></div>
         </article>
@@ -71,7 +81,7 @@
 
     <dialog id="transactionDialog" class="modal"><form method="dialog" id="transactionForm"><div class="modal-head"><div><p class="eyebrow" id="formKicker">NEW ENTRY</p><h2 id="formTitle">Add transaction</h2></div><button class="close" value="cancel" aria-label="Close">×</button></div><input type="hidden" id="transactionId" />
       <div class="type-toggle"><button type="button" class="active" data-type="expense">Expense</button><button type="button" data-type="income">Income</button></div>
-      <label>Amount <div class="money-input"><span>$</span><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div></label>
+      <div class="form-pair"><label>Amount <div class="money-input"><span id="currencySymbol">$</span><input id="amount" type="number" min="0.01" step="0.01" placeholder="0.00" required /></div></label><label>Currency <select id="currency" required></select></label></div>
       <label>Category <div class="category-input"><select id="transactionCategory" required></select><input id="customCategory" placeholder="New category name" /></div></label>
       <div class="form-pair"><label>Date <input id="date" type="date" required /></label><label>Note <input id="note" maxlength="100" placeholder="Optional" /></label></div>
       <p class="form-error" id="formError" role="alert"></p><button class="primary-button submit" type="submit">Save transaction</button></form></dialog>
